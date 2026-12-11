@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb price prediction, Brisbane | Sufyan Nadeem</title>
+<meta name="description" content="What sets the price of a Brisbane Airbnb listing? A Python machine learning case study.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Sufyan Nadeem <span>Business analytics</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="index.html#projects">All projects</a>
+<header class="project-head">
+  <h1>Airbnb price prediction, Brisbane</h1>
+  <p class="question">What sets the nightly price of an Airbnb listing in Brisbane, and how closely can a model predict it?</p>
+  <p class="lead-answer">Mostly how many guests it sleeps. Our final model cut prediction error from 20.1% to 6.3%, largely by using each listing's own booking history.</p>
+  <dl class="facts">
+    <div><dt>Data</dt><dd>3,735 Brisbane listings with known prices and 1,601 to predict, from a class Kaggle competition</dd></div>
+    <div><dt>Tools</dt><dd>Python: pandas, scikit-learn, matplotlib</dd></div>
+    <div><dt>When</dt><dd>June 2026</dd></div>
+    <div><dt>Team</dt><dd>Three students at Macquarie University. I led the exploratory analysis and feature selection and worked on every stage.</dd></div>
+  </dl>
+</header>
+
+<h2>Why this question</h2>
+<div class="prose">
+  <p>Someone listing a new property has to guess a price. Too high and it sits empty; too low and they lose income. A model that predicts price from a listing's features gives hosts, and people weighing up an investment property, a sensible starting point.</p>
+</div>
+
+<h2>The data</h2>
+<div class="prose">
+  <p>Each row is one Brisbane listing: its size, location, room and property type, booking rules, host details, review scores and booking history. Prices are heavily skewed. The median is $193 a night and the mean $230, but a few luxury listings reach $5,000, so the competition scored models on mean absolute percentage error (MAPE). That way a $20 miss on a $100 listing counts as much as a $200 miss on a $1,000 one. Entire homes make up 76% of listings.</p>
+</div>
+
+<h2>How we worked through it</h2>
+<ol class="steps">
+  <li>Explored the data and the gaps in it. A third of the columns have missing values, and review scores are missing for 11.7% of listings, mostly ones with no reviews yet.</li>
+  <li>Chose 26 features in five groups: size and capacity, location, listing rules and amenities, host quality and reviews, and booking performance.</li>
+  <li>Cleaned the data and engineered six new features, including distance from the CBD (worked out from latitude and longitude), guests per bedroom and per bathroom, an amenities count and a flag for listings with review history.</li>
+  <li>Compared ridge regression, random forest and histogram gradient boosting with 5-fold cross-validation. Gradient boosting did best, with a MAPE of 20.7% against 24.1% and 34.7%.</li>
+  <li>Improved it with a hybrid model. For listings with booking history, past revenue divided by nights booked stands in for the price, and a random forest prices the rest. The Kaggle score fell from 0.201 to 0.063.</li>
+</ol>
+
+<h2>What we found</h2>
+<div class="prose">
+  <h3>Size drives price more than anything else</h3>
+  <p>Guest capacity, bedrooms and beds have the strongest links with price, with correlations of about 0.5, and the average nightly price climbs steadily with the number of guests a listing sleeps.</p>
+</div>
+<figure class="chart"><a href="assets/img/airbnb-price-vs-guests.png"><img src="assets/img/airbnb-price-vs-guests.png" alt="Scatter of nightly price against guests accommodated, with the average price rising as capacity grows" loading="lazy"></a><figcaption>Nightly price by number of guests, capped at $1,000. The red line is the average price. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>Room type and location come next; reviews barely matter</h3>
+  <p>Entire homes cost far more than private rooms, and inner-city suburbs charge more than those further out. Review scores have almost no link with price.</p>
+</div>
+<figure class="chart"><a href="assets/img/airbnb-price-by-room-type.png"><img src="assets/img/airbnb-price-by-room-type.png" alt="Box plots of nightly price by room type" loading="lazy"></a><figcaption>Nightly price by room type, capped at $1,000. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>Better data beat a fancier model</h3>
+  <p>A plain ratio of revenue to nights booked did better on its own than every model we tuned, and combining it with a model for the rest cut the error by more than two thirds. What's left sits mostly in listings with no booking history, where the model can only go on size, location and type.</p>
+</div>
+
+<h2>Code</h2>
+<div class="prose">
+  <p>This was a university assessment, so the notebook isn't public. I'm happy to walk through the code in an interview.</p>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Sufyan Nadeem, Sydney. Updated December 2026.</span>
+    <span><a href="mailto:su5yan.nadeem@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/su5yann">LinkedIn</a> &nbsp; <a href="https://github.com/su5yann">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

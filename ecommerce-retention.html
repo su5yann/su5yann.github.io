@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce customer retention | Sufyan Nadeem</title>
+<meta name="description" content="Is it worth winning back one-time buyers? A MySQL and Power BI case study.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Sufyan Nadeem <span>Business analytics</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="index.html#projects">All projects</a>
+<header class="project-head">
+  <h1>E-commerce customer retention</h1>
+  <p class="question">Most first-time buyers never come back. Is it worth trying to win them back, and if so, who should the store target and when?</p>
+  <p class="lead-answer">Yes. Returning customers bring in 55% of revenue, and about 12,000 lapsed one-time buyers would add roughly $100,000 if 1 in 10 came back for one more order.</p>
+  <dl class="facts">
+    <div><dt>Data</dt><dd>theLook eCommerce, Google BigQuery public data (synthetic). About 72,000 customers, 2019 to 2026.</dd></div>
+    <div><dt>Tools</dt><dd>MySQL 8, Power BI, DAX</dd></div>
+    <div><dt>When</dt><dd>December 2026</dd></div>
+    <div><dt>Type</dt><dd>Personal project</dd></div>
+  </dl>
+</header>
+
+<h2>Why this question</h2>
+<div class="prose">
+  <p>A win-back campaign costs money, so before running one a store needs to know four things: how much returning customers are really worth, when people come back on their own, whether any group comes back more than others, and how big the prize is.</p>
+</div>
+
+<h2>The data</h2>
+<div class="prose">
+  <p>theLook eCommerce is a synthetic online clothing store that Google publishes as public data on BigQuery. I downloaded its users, orders, order items and products tables on 6 December 2026 and loaded them into MySQL. Revenue leaves out cancelled orders and returned items. Because the data is synthetic, the numbers describe a made-up shop, so the value here is in the method.</p>
+</div>
+
+<h2>How I worked through it</h2>
+<ol class="steps">
+  <li>Loaded the four CSV files into text staging tables in MySQL, cast them to proper types and checked the data: rows that split on a comma inside a product name, items marked as shipped before they were ordered, and items sold for under a dollar.</li>
+  <li>Built one row per customer with window functions (ROW_NUMBER, LEAD and COUNT OVER) to get each customer's first order, second order, the days between them and their total orders.</li>
+  <li>Answered the core questions in SQL: repeat rates at 90, 180 and 365 days, each judged only on customers with enough history, time to second order, revenue share, and repeat rates by traffic source, age, gender, country and first-order category.</li>
+  <li>Tested whether any product categories are bought together using lift, worked out within each department so the men's and women's ranges didn't distort it.</li>
+  <li>Built views for Power BI, then a four-page dashboard with DAX measures and a what-if parameter that sizes the win-back offer.</li>
+</ol>
+
+<h2>What I found</h2>
+<div class="prose">
+  <h3>Few buyers come back, but the ones who do carry the business</h3>
+  <p>About a third of customers ever order again, and only 18.3% do so within a year. Those returning customers bring in 55% of revenue and spend 2.5 times as much as one-time buyers. Their orders are no bigger ($86.82 against $85.83). They're worth more because they order more often, adding about $77 per extra order, so a win-back offer should aim for one more order.</p>
+</div>
+<figure><a href="assets/img/ecom-1-why-retention-matters.png"><img src="assets/img/ecom-1-why-retention-matters.png" alt="Power BI page showing repeat rates, revenue share by number of orders and average order value" loading="lazy"></a><figcaption>Page 1 of the dashboard: why retention matters. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>They come back slowly</h3>
+  <p>6.9% order again within 90 days, 11.4% within 180 and 18.3% within a year. The median wait for a second order is 268 days. Among customers whose first order was in 2024, about 2% came back in each of the next 12 months, with no early rush.</p>
+</div>
+<figure><a href="assets/img/ecom-2-when-they-come-back.png"><img src="assets/img/ecom-2-when-they-come-back.png" alt="Power BI page showing time to second order and a 2024 cohort heatmap" loading="lazy"></a><figcaption>Page 2: when customers come back. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>No group stands out</h3>
+  <p>Repeat rates sit within about a point of the 6.9% average across traffic source, age, gender, country and first-order category, and the widest gaps come from small groups. Returning and one-time customers buy the same mix of products, and no two categories are bought together more often than chance would suggest. That rules out a targeted or product-led offer.</p>
+</div>
+<figure><a href="assets/img/ecom-3-who-comes-back.png"><img src="assets/img/ecom-3-who-comes-back.png" alt="Power BI page comparing repeat rates by traffic source, age, gender, country and category" loading="lazy"></a><figcaption>Page 3: who comes back. Select the image to open it full size.</figcaption></figure>
+
+<h2>What I'd recommend</h2>
+<div class="prose">
+  <p>Run one store-wide win-back offer for one-time buyers between 3 and 12 months after their order. That's 11,757 customers today, with an average order of $86.54. If 1 in 10 came back for one more order, revenue would rise by about $101,700, and the dashboard has a slider to test other rates.</p>
+  <ul>
+    <li>Start after day 90. About a quarter of comebacks happen before then without any offer, so earlier discounts would mostly go to people who'd return anyway.</li>
+    <li>Keep it running until a year after the order, while customers are still coming back at about 2% a month.</li>
+    <li>Send everyone the same offer, since no group or product stands out.</li>
+    <li>Judge it by how many targeted buyers order again within 90 days of the offer.</li>
+  </ul>
+</div>
+<figure><a href="assets/img/ecom-4-win-back-plan.png"><img src="assets/img/ecom-4-win-back-plan.png" alt="Power BI page sizing the win-back target with a what-if slider" loading="lazy"></a><figcaption>Page 4: the win-back plan. The extra revenue card is sized at a 10% comeback rate. Select the image to open it full size.</figcaption></figure>
+
+<h2>How the offer would run</h2>
+<div class="prose"><p>A to-be process map of the recommendation, showing who does what from a customer's first order to the monthly review.</p></div>
+<div class="process">
+<svg viewBox="0 0 1000 430" role="img" aria-labelledby="pm-title" font-family="IBM Plex Sans, Segoe UI, sans-serif">
+<title id="pm-title">Proposed win-back process across the customer, the store and the analyst</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5A96"/></marker></defs>
+<rect x="0" y="0" width="1000" height="135" fill="#F4F6F9"/>
+<line x1="0" y1="135" x2="1000" y2="135" stroke="#D7DEE7"/>
+<text x="16" y="67.5" dominant-baseline="middle" font-size="13" font-weight="600" fill="#5F6B7A">Customer</text>
+<rect x="0" y="135" width="1000" height="155" fill="#FFFFFF"/>
+<line x1="0" y1="290" x2="1000" y2="290" stroke="#D7DEE7"/>
+<text x="16" y="212.5" dominant-baseline="middle" font-size="13" font-weight="600" fill="#5F6B7A">Store</text>
+<rect x="0" y="290" width="1000" height="140" fill="#F4F6F9"/>
+<line x1="0" y1="430" x2="1000" y2="430" stroke="#D7DEE7"/>
+<text x="16" y="360.0" dominant-baseline="middle" font-size="13" font-weight="600" fill="#5F6B7A">Analyst</text>
+<line x1="100" y1="0" x2="100" y2="430" stroke="#D7DEE7"/>
+<rect x="115" y="25" width="136" height="84" rx="6" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.5"/><text text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="400" fill="#1F2933"><tspan x="183.0" y="67.0">Places a first order</tspan></text>
+<rect x="265" y="168" width="136" height="84" rx="6" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.5"/><text text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="400" fill="#1F2933"><tspan x="333.0" y="194.0">Day 90 with no</tspan><tspan x="333.0" y="210.0">second order: added</tspan><tspan x="333.0" y="226.0">to the win-back list</tspan></text>
+<rect x="420" y="168" width="136" height="84" rx="6" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.5"/><text text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="400" fill="#1F2933"><tspan x="488.0" y="194.0">Sends the same offer</tspan><tspan x="488.0" y="210.0">to everyone on the</tspan><tspan x="488.0" y="226.0">list</tspan></text>
+<polygon points="558,67 640,15 722,67 640,119" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="400" fill="#1F2933"><tspan x="640" y="59.0">Orders again</tspan><tspan x="640" y="75.0">within 90 days?</tspan></text>
+<rect x="572" y="318" width="136" height="84" rx="6" fill="#E3ECF6" stroke="#1F5A96" stroke-width="1.5"/><text text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="400" fill="#1F2933"><tspan x="640.0" y="360.0">Counted as won back</tspan></text>
+<rect x="730" y="168" width="136" height="84" rx="6" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.5"/><text text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="400" fill="#1F2933"><tspan x="798.0" y="194.0">Stays on the list</tspan><tspan x="798.0" y="210.0">until month 12, then</tspan><tspan x="798.0" y="226.0">is removed</tspan></text>
+<rect x="858" y="318" width="136" height="84" rx="6" fill="#E3ECF6" stroke="#1F5A96" stroke-width="1.5"/><text text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="400" fill="#1F2933"><tspan x="926.0" y="336.0">Each month, compares</tspan><tspan x="926.0" y="352.0">the share won back</tspan><tspan x="926.0" y="368.0">with a no-offer</tspan><tspan x="926.0" y="384.0">group</tspan></text>
+<path d="M183,109 L183,210 L263,210" fill="none" stroke="#1F5A96" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M401,210 L418,210" fill="none" stroke="#1F5A96" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M488,168 L488,67 L556,67" fill="none" stroke="#1F5A96" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M640,119 L640,316" fill="none" stroke="#1F5A96" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M722,67 L798,67 L798,166" fill="none" stroke="#1F5A96" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M708,360 L856,360" fill="none" stroke="#1F5A96" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M798,252 L798,300 L926,300 L926,316" fill="none" stroke="#1F5A96" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="648" y="142" font-size="12" font-weight="600" fill="#1F5A96">Yes</text>
+<text x="730" y="58" font-size="12" font-weight="600" fill="#1F5A96">No</text>
+</svg>
+</div>
+<details>
+  <summary>Read the process as steps</summary>
+  <ol>
+    <li>The customer places a first order.</li>
+    <li>At day 90 with no second order, the store adds them to the win-back list.</li>
+    <li>The store sends the same offer to everyone on the list.</li>
+    <li>If the customer orders again within 90 days of the offer, the analyst counts them as won back.</li>
+    <li>If not, the store keeps them on the list until 12 months after their order, then removes them.</li>
+    <li>Each month, the analyst compares the share won back with a group that got no offer.</li>
+  </ol>
+</details>
+
+<h2>Limits and next steps</h2>
+<div class="prose">
+  <p>The data is synthetic, so the method matters more than the exact size of each effect. The 90-day repeat rate also climbs from 3.0% for 2019's customers to 13.1% for 2026's, which looks like a quirk of how the data was generated, so I didn't build anything on it. Before rolling the offer out, I'd send it to half the target group and compare them with the half who didn't get it, so any extra orders can be credited to the offer.</p>
+</div>
+
+<h2>Code and files</h2>
+<ul class="prose">
+  <li><a href="https://github.com/su5yann/ecommerce-retention-analysis">The project on GitHub</a>: six SQL scripts that load, clean and analyse the data, plus a README on how to run them.</li>
+  <li><a href="https://github.com/su5yann/ecommerce-retention-analysis/tree/main/powerbi">The Power BI file</a>, if you'd like to open the dashboard and try the what-if slider.</li>
+</ul>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Sufyan Nadeem, Sydney. Updated December 2026.</span>
+    <span><a href="mailto:su5yan.nadeem@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/su5yann">LinkedIn</a> &nbsp; <a href="https://github.com/su5yann">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

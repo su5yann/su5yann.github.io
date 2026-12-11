@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCCM co-operatives dashboard | Sufyan Nadeem</title>
+<meta name="description" content="A Power BI dashboard for the Business Council of Co-operatives and Mutuals.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Sufyan Nadeem <span>Business analytics</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="index.html#projects">All projects</a>
+<header class="project-head">
+  <h1>BCCM co-operatives dashboard</h1>
+  <p class="question">How do Australia's co-operatives and mutuals compare with leading co-ops around the world, and where should they grow?</p>
+  <p class="lead-answer">They're growing faster than their global peers, 11.1% a year against 7.0%, but they're far smaller: all 20 Australian organisations we studied together turn over less than Bupa alone.</p>
+  <dl class="facts">
+    <div><dt>Client</dt><dd>Business Council of Co-operatives and Mutuals (BCCM)</dd></div>
+    <div><dt>Data</dt><dd>40 organisations in 11 countries, FY2019-20 to FY2023-24, from BCCM, the ICA World Cooperative Monitor, ABARES and the RBA</dd></div>
+    <div><dt>Tools</dt><dd>Power BI, Power Query, DAX</dd></div>
+    <div><dt>My role</dt><dd>Team lead. I divided the work, drafted the 9 stakeholder questions, built the policy maker's page and presented it.</dd></div>
+  </dl>
+</header>
+
+<h2>The brief</h2>
+<div class="prose">
+  <p>BCCM is the peak body for Australia's co-operatives and mutuals. This was our capstone project at Macquarie University in November 2026, and we designed the dashboard around three people who would use it, with three questions each:</p>
+  <ul>
+    <li>BCCM's chief executive, who wants to see how Australian co-ops compare with leading international ones and what Australia can learn from them.</li>
+    <li>A BCCM data analyst, who needs to know where turnover is concentrated, who employs people and which sectors are growing.</li>
+    <li>A policy maker deciding whether agricultural co-ops deserve priority in regional investment, and where the growth is.</li>
+  </ul>
+</div>
+
+<h2>How we worked through it</h2>
+<ol class="steps">
+  <li>Wrote three questions for each stakeholder, then reworked them with our tutor. Our first draft asked for five-year forecasts, which five years of data couldn't support, so we rewrote them around comparisons the data could back up.</li>
+  <li>Built a master dataset of 40 organisations over five years: 20 Australian co-ops and mutuals from BCCM's reports and 20 international ones from the ICA World Cooperative Monitor, across four shared sectors, with every figure converted to Australian dollars.</li>
+  <li>Added ABARES farm returns and commodity projections, then cleaned and modelled everything in Power Query so all nine questions run off one data model.</li>
+  <li>Built a page for each stakeholder and presented the finished dashboard to the client in a live demo.</li>
+  <li>After the project I rebuilt the dashboard for this portfolio: a cleaner star-schema model, one set of DAX measures, synced filters, maps, a drill-through profile for every organisation and hover tooltips. The screenshots below are that version.</li>
+</ol>
+
+<h2>What we found</h2>
+<div class="prose">
+  <h3>For the chief executive: faster growth, far smaller scale</h3>
+  <p>Australian co-ops grew 11.1% a year from FY2020 to FY2024, against 7.0% for the international group, and Australian agricultural co-ops grew 8.2% a year against 1.9% overseas. Scale is the gap. The largest international co-op turns over 34.5 times as much as the largest Australian one, and health and motoring makes up 40% of Australian turnover against 27% overseas, while financial co-ops are a much bigger share abroad (31% against 17%).</p>
+</div>
+<figure><a href="assets/img/bccm-2-chief-executive.png"><img src="assets/img/bccm-2-chief-executive.png" alt="Power BI page comparing Australian and international co-op growth, stability, scale and sector mix" loading="lazy"></a><figcaption>The chief executive's page. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>For the data analyst: concentrated, with one volatile sector</h3>
+  <p>The 10 largest of the 20 Australian organisations earn 84.5% of turnover, and their average is 5.4 times that of the other ten. New South Wales employs the most staff, and producer co-ops earn A$2.2m per employee against A$0.8m for mutuals. Financial services grew fastest, at about 22% a year, but its growth swung far more from year to year than retail or health.</p>
+</div>
+<figure><a href="assets/img/bccm-3-data-analyst.png"><img src="assets/img/bccm-3-data-analyst.png" alt="Power BI page showing turnover concentration, employment by state, turnover per employee and sector growth" loading="lazy"></a><figcaption>The data analyst's page. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>For the policy maker: strong returns, and growth where co-ops aren't</h3>
+  <p>Across the five agricultural co-ops we studied, return on assets beat ABARES' national farm baseline in 20 of 24 co-op years, averaging 6.3% against 2.0%. ABARES expects lamb and beef to grow fastest to 2030-31, yet A$6.3bn of projected growth sits in commodities with no co-op in our sample, and four fast-growing import markets (Turkey, Nigeria, the Philippines and Egypt) have little or no co-op presence. With only five co-ops in the sample, these are signals worth a closer look, not a case on their own.</p>
+</div>
+<figure><a href="assets/img/bccm-4-policy-maker.png"><img src="assets/img/bccm-4-policy-maker.png" alt="Power BI page comparing co-op returns with the farm baseline, commodity growth and export markets" loading="lazy"></a><figcaption>The policy maker's page. Select the image to open it full size.</figcaption></figure>
+<figure><a href="assets/img/bccm-1-overview.png"><img src="assets/img/bccm-1-overview.png" alt="Overview page of the BCCM dashboard with KPI cards and the 20 Australian organisations" loading="lazy"></a><figcaption>The overview page, which links to each stakeholder's page. Select the image to open it full size.</figcaption></figure>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Sufyan Nadeem, Sydney. Updated December 2026.</span>
+    <span><a href="mailto:su5yan.nadeem@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/su5yann">LinkedIn</a> &nbsp; <a href="https://github.com/su5yann">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
