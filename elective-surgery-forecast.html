@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSW elective surgery demand forecast | Sufyan Nadeem</title>
+<meta name="description" content="Which NSW health districts won&#x27;t keep up with demand for elective surgery? A Python forecasting case study.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Sufyan Nadeem <span>Business analytics</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="index.html#projects">All projects</a>
+<header class="project-head">
+  <h1>NSW elective surgery demand forecast</h1>
+  <p class="question">Which NSW health districts won't have enough surgery capacity to keep up with demand over the next year?</p>
+  <p class="lead-answer">Four of the 17 districts and networks, led by Nepean Blue Mountains and Western Sydney, are forecast to fall behind by September 2027. Between them they'd need about 580 extra surgeries a quarter just to stop their waiting lists growing. Statewide, demand and surgeries roughly balance.</p>
+  <dl class="facts">
+    <div><dt>Data</dt><dd>Bureau of Health Information (BHI) Healthcare Quarterly, elective surgery, January 2010 to September 2026, for 15 local health districts and 2 specialty networks</dd></div>
+    <div><dt>Tools</dt><dd>Python: pandas, statsmodels (Holt-Winters), scikit-learn (random forest), matplotlib</dd></div>
+    <div><dt>When</dt><dd>December 2026</dd></div>
+    <div><dt>Type</dt><dd>Personal project</dd></div>
+  </dl>
+</header>
+
+<h2>Why this question</h2>
+<div class="prose">
+  <p>About 90,000 people are waiting for planned surgery in NSW public hospitals. The list grew from about 65,000 in 2010 to about 90,000 by the end of 2019, well before COVID, while surgeries stayed roughly flat. Districts plan their surgery capacity around a year ahead, so knowing where demand will outrun capacity tells NSW Health where extra theatre time or private hospital partnerships would do the most good.</p>
+  <p>Earlier projections exist, but the ones I found were statewide or for a single district, and most were made during COVID. I couldn't find a current, district-by-district forecast built on post-COVID data.</p>
+</div>
+
+<h2>Cleaning the data</h2>
+<div class="prose">
+  <p>BHI publishes one row per district, quarter and measure. Getting it ready for forecasting meant dealing with a few traps:</p>
+  <ul>
+    <li>BHI leaves values blank for two different reasons. Counts under five are hidden for privacy (111 of them), and I set those to 2. Quarters affected by NSW Health's move to a new patient record system (SDPR) are genuinely missing and stay blank, never zero.</li>
+    <li>Hunter New England, one of the biggest districts with about 12,400 people waiting, has no results for April to September 2026. BHI's own NSW total for those quarters leaves it out too, so the state figure looks about 14,000 lower than it really is.</li>
+    <li>Four COVID quarters, when surgeries fell below 85% of 2019 levels, were flagged so the models wouldn't treat them as normal.</li>
+    <li>Northern Sydney took over Northern Beaches Hospital in 2026, so its jump that year is a boundary change, not new demand.</li>
+  </ul>
+  <p>The cleaned district figures add up exactly to BHI's official NSW totals, so nothing was lost along the way.</p>
+</div>
+<figure class="chart"><a href="assets/img/surgery-1-statewide.png"><img src="assets/img/surgery-1-statewide.png" alt="Line chart of the NSW elective surgery waiting list and surgeries performed each quarter from 2010 to 2026" loading="lazy"></a><figcaption>The NSW waiting list (blue) and surgeries performed each quarter (orange). Grey bands are COVID quarters. Select the image to open it full size.</figcaption></figure>
+
+<h2>How I worked through it</h2>
+<ol class="steps">
+  <li>Tested forecasting the waiting list directly. A simple "no change" guess was off by 6.8% a year ahead, and Holt-Winters did worse, at 7.6%. The size of the list moves with decisions like surgery blitzes, which past data can't see.</li>
+  <li>Split the list into the two flows behind it. Each quarter the list changes by roughly the patients added minus the surgeries performed. BHI doesn't publish additions, so I worked them out as the change in the list plus surgeries.</li>
+  <li>Compared six forecasting methods for each flow: a naive baseline, a seasonal naive, Holt-Winters trained on the full history and on 2022 onwards only, a random forest trained across all districts, and an average of Holt-Winters and the random forest.</li>
+  <li>Tested them honestly with a rolling back-test. Standing at the end of each quarter from mid-2024 to late 2025, I forecast the next four quarters using only the data available at the time and compared with what happened. That gave 402 test forecasts per flow, scored with WAPE (weighted absolute percentage error).</li>
+  <li>Forecast both flows to September 2027 with the best method, with 80% ranges taken from the errors it actually made in testing. Then I compared demand with capacity for each district.</li>
+</ol>
+
+<h2>What I found</h2>
+<div class="prose">
+  <h3>Combining two models cut forecast error by about 40%</h3>
+  <p>Averaging Holt-Winters and the random forest beat every single method. Its error was 6.3% for patients added and 5.9% for surgeries, against 10.0% for the no-change baseline.</p>
+  <table class="data">
+    <thead><tr><th>Method</th><th>Patients added</th><th>Surgeries</th></tr></thead>
+    <tbody>
+      <tr><td>Naive (same as last quarter)</td><td>10.0%</td><td>10.0%</td></tr>
+      <tr><td>Seasonal naive (same quarter last year)</td><td>7.5%</td><td>7.7%</td></tr>
+      <tr><td>Holt-Winters, full history</td><td>6.6%</td><td>6.4%</td></tr>
+      <tr><td>Holt-Winters, 2022 onwards only</td><td>7.9%</td><td>7.4%</td></tr>
+      <tr><td>Random forest</td><td>6.4%</td><td>6.2%</td></tr>
+      <tr><td><strong>Average of Holt-Winters and random forest</strong></td><td><strong>6.3%</strong></td><td><strong>5.9%</strong></td></tr>
+    </tbody>
+  </table>
+  <p>Older data helped. Holt-Winters trained on the full history beat the same model trained only on the years since COVID, even though those early years look quite different.</p>
+</div>
+<figure class="chart"><a href="assets/img/surgery-5-accuracy.png"><img src="assets/img/surgery-5-accuracy.png" alt="Line charts of forecast error by quarters ahead for each method, for patients added and surgeries performed" loading="lazy"></a><figcaption>Forecast error by how far ahead the forecast is. The combined model (teal) stays lowest. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>Four districts are forecast to fall behind</h3>
+  <p>From October 2026 to September 2027, forecast demand is higher than forecast surgeries in Nepean Blue Mountains (about 200 a quarter, which would grow its list by 13%), Western Sydney (170, 9%), Central Coast (125, 10%) and Western NSW (87, 7%). South Western Sydney and South Eastern Sydney are forecast to shrink their lists most, by about 17% and 12%.</p>
+  <p>Each gap is a small difference between two forecasts that are each about 6% off, so the districts at the top and bottom are the clearest signals and the ones near zero could go either way.</p>
+</div>
+<figure class="chart"><a href="assets/img/surgery-7-capacity-gap.png"><img src="assets/img/surgery-7-capacity-gap.png" alt="Bar chart of forecast patients added minus surgeries per quarter for each district" loading="lazy"></a><figcaption>Forecast gap between demand and surgeries, October 2026 to September 2027. Red means the list is expected to grow. Select the image to open it full size.</figcaption></figure>
+<div class="prose">
+  <h3>Hospitals clear overdue patients before 30 June</h3>
+  <p>Patients waiting longer than recommended drop every April to June quarter, to about 0.7 of that year's average. The pattern held before COVID and still holds, which points to a push to clear overdue patients before the financial year ends.</p>
+</div>
+<figure class="chart"><a href="assets/img/surgery-3-june-pattern.png"><img src="assets/img/surgery-3-june-pattern.png" alt="Bar chart of overdue patients by quarter relative to the yearly average, before COVID and recently" loading="lazy"></a><figcaption>Overdue patients in each quarter compared with that year's average. Select the image to open it full size.</figcaption></figure>
+
+<h2>Limitations</h2>
+<div class="prose">
+  <ul>
+    <li>Patients added is net of people who leave the list without surgery, so it slightly understates true demand.</li>
+    <li>Every district is flagged for April to September 2026 because of the SDPR changeover, so the latest two quarters may not be fully comparable.</li>
+    <li>The projected waiting lists assume demand and surgeries follow the forecast. A funding boost or surgery blitz would change them, which is exactly why the gap is useful: it shows how much extra surgery each district would need.</li>
+  </ul>
+</div>
+
+<h2>Code and data</h2>
+<div class="prose">
+  <p>The two notebooks, the cleaned data and instructions to rerun everything are on GitHub: <a href="https://github.com/su5yann/nsw-elective-surgery-forecast">github.com/su5yann/nsw-elective-surgery-forecast</a>. Source data: Bureau of Health Information, Healthcare Quarterly, Elective surgery data, January 2010 to September 2026.</p>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Sufyan Nadeem, Sydney. Updated December 2026.</span>
+    <span><a href="mailto:su5yan.nadeem@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/su5yann">LinkedIn</a> &nbsp; <a href="https://github.com/su5yann">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -139,3 +139,11 @@ summary { cursor: pointer; color: var(--navy); font-weight: 500; }
   body { background: #fff; }
   .site-nav, .skip { display: none; }
 }
+
+/* Results tables in case studies */
+table.data { border-collapse: collapse; margin: 1rem 0 1.25rem; width: 100%; max-width: var(--measure); background: var(--white); font-size: 0.95rem; }
+table.data th, table.data td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: right; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data thead th { font-weight: 600; color: var(--slate); border-bottom: 2px solid var(--rule); }
+table.data strong { font-weight: 600; color: var(--navy); }
+@media (max-width: 34rem) { table.data { font-size: 0.85rem; } table.data th, table.data td { padding: 0.4rem 0.45rem; } }
